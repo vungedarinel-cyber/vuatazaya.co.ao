@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231d">
+  <title>Vuatazaya — Administração</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <section class="admin-login" id="login-view">
+    <div class="admin-login-card">
+      <a class="brand brand-mark" href="/" aria-label="Voltar à loja"><img src="/media/logo" alt="Vuatazaya"></a>
+      <span class="eyebrow">Área privada</span>
+      <h1>Administrar<br><em>a marca.</em></h1>
+      <form id="login-form">
+        <label>Email<input id="login-email" type="email" autocomplete="username" required value="vuatazaya@gmail.com"></label>
+        <label>Senha<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">Entrar no painel <span>↗</span></button>
+        <p id="login-message" class="admin-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <main class="admin-shell" id="dashboard-view" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand brand-mark brand-footer" href="/"><img src="/media/logo" alt="Vuatazaya"></a>
+      <nav aria-label="Gestão administrativa">
+        <button class="admin-tab active" data-tab="overview">Visão geral</button>
+        <button class="admin-tab" data-tab="products">Produtos</button>
+        <button class="admin-tab" data-tab="orders">Encomendas</button>
+        <button class="admin-tab" data-tab="newsletter">Novidades</button>
+      </nav>
+      <button class="admin-logout" id="logout-button">Terminar sessão</button>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-header"><div><span class="eyebrow">Painel administrativo</span><h1 id="admin-title">Visão geral</h1></div><strong id="admin-email"></strong></header>
+
+      <section class="admin-panel active" id="overview-panel">
+        <div class="admin-stats">
+          <article><span>Produtos</span><strong id="stat-products">0</strong></article>
+          <article><span>Encomendas</span><strong id="stat-orders">0</strong></article>
+          <article><span>Pendentes</span><strong id="stat-pending">0</strong></article>
+          <article><span>Inscrições</span><strong id="stat-newsletter">0</strong></article>
+        </div>
+        <div class="admin-content-card"><h2>Operação da loja</h2><p>Adicione produtos reais, altere preços e tamanhos, acompanhe pagamentos e atualize o estado das encomendas.</p><a class="button button-dark" href="/" target="_blank">Abrir loja pública <span>↗</span></a></div>
+      </section>
+
+      <section class="admin-panel" id="products-panel">
+        <div class="admin-section-head"><h2>Produtos da coleção</h2><button class="button button-dark" id="new-product">Adicionar produto <span>＋</span></button></div>
+        <div id="product-list" class="admin-product-list"></div>
+        <form class="product-form" id="product-form" hidden>
+          <div class="form-grid">
+            <label>Nome do produto<input name="name" required maxlength="120"></label>
+            <label>Preço em Kz<input name="price" type="number" min="0" step="1" value="0" required></label>
+            <label>Categoria<select name="category"><option>Vestuário</option><option>Acessórios</option><option>Calçado</option></select></label>
+            <label>Tamanhos<input name="sizes" value="S,M,L,XL" placeholder="S,M,L,XL"></label>
+            <label>Etiqueta<input name="tag" value="Nova coleção"></label>
+            <label>Imagem do produto<input name="image" placeholder="/media/upload/nome.jpg"></label>
+          </div>
+          <label>Descrição<textarea name="description" rows="3"></textarea></label>
+          <label>Enviar imagem<input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <input name="id" type="hidden">
+          <div class="form-actions"><button class="button button-dark" type="submit">Guardar produto</button><button class="button button-light" type="button" id="cancel-product">Cancelar</button></div>
+          <p id="product-message" class="admin-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="orders-panel">
+        <div class="admin-section-head"><h2>Encomendas</h2><button class="button button-light" id="reload-orders">Atualizar</button></div>
+        <div class="admin-table-wrap"><table><thead><tr><th>Referência</th><th>Cliente</th><th>Total</th><th>Método</th><th>Estado</th><th>Pagamento</th><th>Ações</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+      </section>
+
+      <section class="admin-panel" id="newsletter-panel">
+        <div class="admin-section-head"><h2>Inscrições de novidades</h2><button class="button button-light" id="reload-newsletter">Atualizar</button></div>
+        <div id="newsletter-list" class="admin-content-card"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

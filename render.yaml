@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: vuatazaya
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: VUATAZAYA_ADMIN_EMAIL
+        value: vuatazaya@gmail.com
+      - key: VUATAZAYA_ADMIN_PASSWORD
+        sync: false
+      - key: VUATAZAYA_DATA_DIR
+        value: /var/data/vuatazaya
+    disk:
+      name: vuatazaya-data
+      mountPath: /var/data/vuatazaya
+      sizeGB: 1

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Vuatazaya — veste identidade, vive atitude. Descubra T-shirts artísticas da marca e peça o seu tamanho.">
+  <title>Vuatazaya — Vista a sua história</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/brand.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Encomendas abertas <span aria-hidden="true">✳</span> Entrega a confirmar <span aria-hidden="true">✳</span> Atendimento direto</div>
+  <header class="site-header">
+    <a class="brand brand-mark" href="#" aria-label="Vuatazaya — início"><img src="/media/logo" alt="Vuatazaya"></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#colecao">Coleção</a><a href="#historia">A nossa história</a><a href="#assistente">Fala connosco</a>
+    </nav>
+    <button class="cart-button" id="open-cart" aria-label="Abrir carrinho">Carrinho <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Campanha real da marca Vuatazaya"></div>
+      <div class="hero-copy">
+        <span class="eyebrow">Veste identidade. Vive atitude.</span>
+        <h1>Veste o que<br>te <em>representa.</em></h1>
+        <p>Arte, identidade e atitude em cada peça. Descubra as T-shirts originais da Vuatazaya.</p>
+        <a class="button button-light" href="#colecao">Descobrir a coleção <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="note-dot"></span> Peças reais da coleção Vuatazaya</div>
+      </div>
+      <div class="hero-index">01 <span>/</span> 03</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Vantagens da loja">
+      <span>✳ Arte que representa</span><span>✳ Escolhe o teu tamanho</span><span>✳ Encomendas abertas</span><span>✳ Confirmação pela equipa</span>
+    </section>
+
+    <section class="collection section-wrap" id="colecao">
+      <div class="section-heading">
+        <div><span class="eyebrow">A coleção da casa</span><h2>Veste a tua <em>história.</em></h2><p class="small-note">Preços e disponibilidade confirmados pela equipa ao receber o pedido.</p></div>
+        <a href="#colecao" class="text-link">Ver a coleção <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="category-tabs" role="group" aria-label="Filtrar por categoria">
+        <button class="category-tab active" data-category="Todos">Tudo</button>
+        <button class="category-tab" data-category="Vestuário">Vestuário</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"><p class="loading">A preparar a coleção…</p></div>
+    </section>
+
+    <section class="story" id="historia">
+      <div class="story-photo" role="img" aria-label="T-shirt branca da coleção Vuatazaya"></div>
+      <div class="story-copy"><span class="eyebrow">Veste identidade. Vive atitude.</span><h2>A tua história.<br><em>A tua marca.</em></h2><p>Ilustrações que chamam a atenção, mensagens que ficam e peças feitas para dizer ao mundo quem és. Escolhe o teu modelo, indica o tamanho e fala connosco para confirmar o valor.</p><a class="text-link" href="#colecao">Ver as T-shirts <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="inspiration section-wrap" id="assistente">
+      <div class="inspiration-copy"><span class="eyebrow">Uma ideia começa consigo</span><h2>Imagine.<br><em>Nós ajudamos.</em></h2><p>Conte ao nosso assistente o que procura. Descubra peças, tamanhos e combinações para dar forma ao seu próximo visual.</p><button class="button button-dark" id="open-chat">Conversar com a Zaya <span aria-hidden="true">↗</span></button><p class="small-note">A Zaya cria sugestões e briefings de imagem para copiar — não gera o ficheiro final.</p></div>
+      <div class="inspiration-card"><span class="sparkle" aria-hidden="true">✳</span><span class="eyebrow">Inspiração da marca</span><blockquote>“Veste o que te representa. Veste identidade. Vive atitude.”</blockquote><span class="inspiration-caption">A tua história. A tua marca.</span></div>
+    </section>
+
+    <section class="newsletter">
+      <div><span class="eyebrow">Fique por perto</span><h2>Novidades com <em>alma.</em></h2></div>
+      <form id="newsletter-form"><label class="sr-only" for="newsletter-email">O seu email</label><input id="newsletter-email" name="email" type="email" placeholder="O seu email" maxlength="254" required><label class="newsletter-consent"><input name="consent" type="checkbox" required><span>Aceito receber novidades da Vuatazaya.</span></label><button aria-label="Subscrever novidades">Subscrever <span aria-hidden="true">↗</span></button></form>
+      <p id="newsletter-message" class="newsletter-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-mark brand-footer" href="#"><img src="/media/logo" alt="Vuatazaya"></a><p>Veste identidade. Vive atitude.</p><div class="footer-links"><a href="#colecao">Coleção</a><a href="#assistente">Ajuda</a><a href="#assistente">Falar com a Zaya</a></div><span class="copyright">© Vuatazaya <span id="footer-year">2026</span></span></footer>
+
+  <div class="overlay" id="cart-overlay" hidden>
+    <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button class="close-button" data-close-cart aria-label="Fechar carrinho">×</button><span class="eyebrow">A sua seleção</span><h2 id="cart-title">O seu carrinho</h2><div id="cart-items" class="cart-items"></div><div id="cart-summary" class="cart-summary"></div><button class="button button-dark checkout-trigger" id="checkout-trigger">Continuar para encomenda</button><p class="small-note">O pagamento só é finalizado após confirmação da equipa.</p></aside>
+  </div>
+
+  <div class="overlay" id="checkout-overlay" hidden>
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><button class="close-button" data-close-checkout aria-label="Fechar encomenda">×</button><span class="eyebrow">Só mais um passo</span><h2 id="checkout-title">Encomendar</h2><form id="checkout-form">
+      <label>Nome completo<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+      <div class="form-row"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Telefone<input name="phone" type="tel" autocomplete="tel" required minlength="6"></label></div>
+      <label>Morada ou zona de entrega<input name="address" autocomplete="street-address" required minlength="5"></label>
+      <label>Forma de pagamento<select name="method" required><option value="card">Cartão (pedido sujeito a confirmação)</option><option value="transfer">Transferência (instruções após confirmação)</option><option value="delivery">Pagamento na entrega (a confirmar)</option></select></label>
+      <p class="privacy-note">Nunca pedimos dados do cartão aqui. Os preços são confirmados pela equipa antes de qualquer pagamento; cartão online ainda não está integrado.</p>
+      <button class="button button-dark" type="submit">Enviar encomenda <span aria-hidden="true">↗</span></button><p class="form-message" id="checkout-message" aria-live="polite"></p>
+    </form></section>
+  </div>
+
+  <section class="chat-widget" id="chat-widget" aria-label="Assistente Vuatazaya" hidden>
+    <div class="chat-header"><div><span class="chat-avatar">Z</span><span><strong>A Zaya</strong><small>Assistente da Vuatazaya</small></span></div><button id="close-chat" aria-label="Fechar conversa">×</button></div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"><div class="chat-bubble assistant">Olá! Sou a Zaya. Posso ajudar a encontrar uma peça, escolher um tamanho ou imaginar um visual. O que tem em mente?</div></div>
+    <form id="chat-form"><label class="sr-only" for="chat-input">Escreva uma mensagem</label><input id="chat-input" maxlength="500" placeholder="Escreva a sua ideia…" required><button aria-label="Enviar mensagem">↑</button></form>
+  </section>
+  <button class="chat-fab" id="chat-fab" aria-label="Abrir conversa com a Zaya"><span aria-hidden="true">✳</span><span>Precisa de uma ideia?</span></button>
+  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Ativar som de notificações">♪ <span>Som desligado</span></button>
+</body>
+</html>

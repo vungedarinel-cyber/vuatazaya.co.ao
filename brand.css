@@ -1,0 +1,144 @@
+:root {
+  --ink: #171411;
+  --paper: #f7f1e7;
+  --cream: #e9deca;
+  --orange: #bf7a35;
+  --muted: #756d62;
+  --line: #ded2c0;
+}
+
+.announcement {
+  background: #100e0c;
+  color: #f8f1e6;
+}
+
+.announcement span,
+.note-dot,
+.sparkle {
+  color: #dfa454;
+  background-color: #dfa454;
+}
+
+.hero-image {
+  background-image:
+    linear-gradient(90deg, rgba(14, 12, 10, .82), rgba(14, 12, 10, .38) 58%, rgba(14, 12, 10, .08)),
+    url("/media/preta-retrato");
+  background-position: center 38%;
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.story h2 em,
+.inspiration h2 em,
+.newsletter h2 em {
+  color: #e0a351;
+}
+
+.button-dark {
+  background: #181410;
+}
+
+.button-dark:hover {
+  background: #48321d;
+}
+
+.story {
+  background: #e7dcc9;
+}
+
+.story-photo {
+  background-image: url("/media/branca-risos");
+  background-position: center 38%;
+}
+
+.product-image-wrap {
+  background: #e3d8c8;
+}
+
+.product-tag {
+  background: #f7f1e7;
+  color: #403226;
+}
+
+.quick-add {
+  background: #171411;
+  color: #f7f1e7;
+}
+
+.category-tab.active:after {
+  background: #bf7a35;
+}
+
+.newsletter {
+  background: #171411;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 58px;
+  overflow: hidden;
+  background: #080808;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-header .brand-mark {
+  width: 58px;
+  height: 58px;
+}
+
+.brand-footer.brand-mark {
+  width: 78px;
+  height: 58px;
+}
+
+.trust-strip {
+  background: #f7f1e7;
+}
+
+.product-image {
+  object-position: center 35%;
+}
+
+.admin-sidebar {
+  background: #171411;
+}
+
+.admin-tab.active {
+  background: #42301e;
+}
+
+.admin-login-card .brand:not(.brand-mark) {
+  color: transparent;
+  display: inline-flex;
+  width: 76px;
+  height: 62px;
+  background: #080808 url("/media/logo") center/contain no-repeat;
+}
+
+@media (max-width: 760px) {
+  .announcement {
+    font-size: 9px;
+    letter-spacing: .03em;
+  }
+
+  .hero-image {
+    background-position: 58% center;
+  }
+
+  .hero-copy {
+    top: 16%;
+  }
+
+  .product-image-wrap {
+    background: #e3d8c8;
+  }
+}

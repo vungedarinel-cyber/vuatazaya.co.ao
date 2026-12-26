@@ -3,6 +3,7 @@ services:
     name: vuatazaya
     runtime: node
     plan: starter
+    rootDir: .
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/health

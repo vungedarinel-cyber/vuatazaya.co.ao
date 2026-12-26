@@ -42,13 +42,15 @@ A página privada fica em `/admin.html`. O primeiro administrador usa `vuatazaya
 
 ## Publicação recomendada
 
-A opção recomendada é Render.com, com disco persistente para encomendas, produtos e imagens. O ficheiro `render.yaml` prepara o serviço. Antes de publicar, execute `.\scripts\import-brand-assets.ps1` para copiar as seis fotografias autorizadas para `public/assets`; sem essas fotografias, a implantação recusa servir a imagem da marca em vez de apresentar imagens de substituição.
+A opção recomendada é Render.com, com disco persistente para encomendas, produtos e imagens. O ficheiro `render.yaml` prepara o serviço e fixa o diretório raiz do repositório. Antes de publicar, execute `.\scripts\import-brand-assets.ps1` para copiar as sete fotografias autorizadas para a pasta de assets correspondente à estrutura do projeto; sem essas fotografias, o servidor devolve um erro de imagem explícito em vez de apresentar imagens de substituição. O servidor aceita os ficheiros públicos na pasta `public/` (recomendado) ou, para compatibilidade com um repositório enviado sem essa pasta, na raiz — neste último caso, apenas os ficheiros públicos conhecidos podem ser servidos. Se a senha do administrador ainda não estiver configurada, a loja pública inicia normalmente, mas o login de administração fica desativado até definir `VUATAZAYA_ADMIN_PASSWORD`.
 
-1. Suba o projeto e as fotografias autorizadas para GitHub/GitLab privado.
+1. Suba o projeto e as fotografias autorizadas para GitHub/GitLab privado, preservando `public/` e `public/assets/`.
 2. Crie o Blueprint no Render a partir de `render.yaml`.
 3. Defina `VUATAZAYA_ADMIN_PASSWORD` como segredo forte (não reutilize a senha inicial anteriormente partilhada no chat; altere-a antes de publicar).
 4. Configure a DNS do domínio `vuatazaya.co.ao` para apontar para o serviço Render conforme as instruções do Render.
 5. Configure HTTPS pelo provedor.
+
+Se o Render mostrar `Couldn't find a package.json file`, confirme que a ligação usa o repositório correto, a branch `main` e o diretório raiz vazio (não `public`); depois faça um novo deploy do último commit, que contém `package.json`.
 
 Até ligar um gateway angolano, os métodos cartão, transferência e entrega ficam disponíveis como estados operacionais; nenhuma cobrança real é executada sem credenciais e integração segura do gateway.
 

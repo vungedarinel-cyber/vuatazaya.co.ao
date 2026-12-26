@@ -1,4 +1,5 @@
 const http = require("node:http");
+const fsSync = require("node:fs");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -6,7 +7,9 @@ const crypto = require("node:crypto");
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 const ROOT = __dirname;
-const PUBLIC_DIR = path.join(ROOT, "public");
+const NESTED_PUBLIC_DIR = path.join(ROOT, "public");
+const PUBLIC_DIR = fsSync.existsSync(path.join(NESTED_PUBLIC_DIR, "index.html")) ? NESTED_PUBLIC_DIR : ROOT;
+const ROOT_STATIC_FILES = new Set(["index.html", "admin.html", "styles.css", "brand.css", "app.js", "admin.js", "admin.css", "favicon.svg"]);
 const DATA_DIR = process.env.VUATAZAYA_DATA_DIR
   ? path.resolve(process.env.VUATAZAYA_DATA_DIR)
   : process.env.LOCALAPPDATA
@@ -14,7 +17,6 @@ const DATA_DIR = process.env.VUATAZAYA_DATA_DIR
     : path.join(ROOT, "data");
 const ORDER_FILE = path.join(DATA_DIR, "orders.jsonl");
 const NEWSLETTER_FILE = path.join(DATA_DIR, "newsletter.jsonl");
-const BRAND_MEDIA_DIR = path.join(PUBLIC_DIR, "assets");
 
 const brandMedia = {
   logo: "vuatazaya-logo.jpg",
@@ -22,8 +24,14 @@ const brandMedia = {
   pretaRetrato: "t-shirt-preta-retrato.jpg",
   pretaLeao: "t-shirt-preta-leao.jpg",
   brancaRisos: "t-shirt-branca-risos.jpg",
-  brancaRetrato: "t-shirt-branca-retrato.jpg"
+  brancaRetrato: "t-shirt-branca-retrato.jpg",
+  lifestyle: "vuatazaya-lifestyle.jpg"
 };
+
+const brandAssetDirectories = [path.join(PUBLIC_DIR, "assets"), path.join(ROOT, "assets"), path.join(NESTED_PUBLIC_DIR, "assets")];
+const BRAND_MEDIA_DIR = brandAssetDirectories.find((directory) => fsSync.existsSync(path.join(directory, brandMedia.logo)))
+  || brandAssetDirectories.find((directory) => fsSync.existsSync(directory))
+  || path.join(PUBLIC_DIR, "assets");
 
 let products = [
   { id: "camiseta-preta-retrato", name: "T-shirt Preta — Retrato", category: "Vestuário", price: 0, description: "T-shirt preta com retrato artístico colorido e assinatura da coleção.", image: "/media/preta-retrato", sizes: ["S", "M", "L", "XL"], tag: "Arte na rua" },
@@ -38,6 +46,7 @@ const ADMIN_FILE = path.join(DATA_DIR, "admin.json");
 const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 const sessions = new Map();
 const loginAttempts = new Map();
+let adminConfigured = false;
 
 function hashPassword(password, salt) {
   const actualSalt = salt || crypto.randomBytes(16).toString("hex");
@@ -56,11 +65,13 @@ async function initializeAdminAndProducts() {
 
   try {
     await fs.readFile(ADMIN_FILE, "utf8");
+    adminConfigured = true;
   } catch (error) {
     if (error.code === "ENOENT") {
       const password = process.env.VUATAZAYA_ADMIN_PASSWORD;
       if (!password || password.length < 12) {
-        throw new Error("Defina VUATAZAYA_ADMIN_PASSWORD (mínimo 12 caracteres) antes de criar o primeiro administrador.");
+        console.error("Painel administrativo desativado: defina VUATAZAYA_ADMIN_PASSWORD (mínimo 12 caracteres) no ambiente do serviço.");
+        return;
       }
       const credentials = hashPassword(password);
       await fs.writeFile(ADMIN_FILE, JSON.stringify({
@@ -68,6 +79,7 @@ async function initializeAdminAndProducts() {
         ...credentials,
         createdAt: new Date().toISOString()
       }, null, 2), { encoding: "utf8", mode: 0o600 });
+      adminConfigured = true;
     } else throw error;
   }
 }
@@ -256,6 +268,9 @@ async function handleNewsletter(request, response) {
 }
 
 async function handleAdminLogin(request, response) {
+  if (!adminConfigured) {
+    return jsonResponse(response, 503, { error: "Painel administrativo indisponível. Configure VUATAZAYA_ADMIN_PASSWORD no serviço." });
+  }
   const ip = request.socket.remoteAddress || "unknown";
   const attempts = loginAttempts.get(ip);
   if (attempts && attempts.blockedUntil > Date.now()) {
@@ -389,6 +404,7 @@ async function serveBrandMedia(response, mediaKey) {
 
 async function serveStatic(request, response, pathname) {
   const requested = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
+  if (PUBLIC_DIR === ROOT && !ROOT_STATIC_FILES.has(requested)) return jsonResponse(response, 404, { error: "Página não encontrada." });
   const filePath = path.resolve(PUBLIC_DIR, requested);
   if (!filePath.startsWith(`${PUBLIC_DIR}${path.sep}`)) return jsonResponse(response, 403, { error: "Acesso não permitido." });
   let data;
@@ -464,6 +480,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === "GET" && pathname === "/media/preta-leao") return await serveBrandMedia(response, "pretaLeao");
     if (request.method === "GET" && pathname === "/media/branca-risos") return await serveBrandMedia(response, "brancaRisos");
     if (request.method === "GET" && pathname === "/media/branca-retrato") return await serveBrandMedia(response, "brancaRetrato");
+    if (request.method === "GET" && pathname === "/media/lifestyle") return await serveBrandMedia(response, "lifestyle");
     if (request.method === "GET") return await serveStatic(request, response, pathname);
     return jsonResponse(response, 405, { error: "Método não permitido." });
   } catch (error) {
